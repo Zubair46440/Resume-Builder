@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Template 2</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        padding: 2rem;
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        display: flex;
+        min-height: 100vh;
+        background-color: #121212;
+        color: #f0f0f0;
+        flex-wrap: wrap;
+      }
+
+      .sidebar {
+        flex: 1 1 300px;
+        background-color: #1f2937;
+        color: #fff;
+        padding: 2rem;
+      }
+
+      .main {
+        flex: 2 1 600px;
+        padding: 2rem;
+        background-color: #1a1a1a;
+      }
+
+      h2 {
+        color: #90cdf4;
+        border-bottom: 2px solid #2d3748;
+        margin-top: 2rem;
+        padding-bottom: 0.3rem;
+      }
+
+      ul {
+        list-style-type: disc;
+        margin-left: 1.5rem;
+      }
+
+      p {
+        margin: 0.5rem 0;
+      }
+
+      @media print {
+        body,
+        .sidebar,
+        .main,
+        #resume-preview {
+          background-color: #ffffff ;
+          color: #000000 ;
+        }
+
+        #resume-preview * {
+          color: #000000 ;
+          background: none ;
+          border-color: #000000 ;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+          color: #000000 ;
+          border-color: #ccc ;
+        }
+
+        p,
+        li,
+        span,
+        strong,
+        a {
+          color: #000000 ;
+        }
+
+        a {
+          text-decoration: underline;
+        }
+
+        .hide-in-pdf {
+          display: none ;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 🔥 Required wrapper for PDF export -->
+    <div id="resume-preview">
+      <header>
+        <h1 id="name">Your Name</h1>
+        <p id="email">📧 your@email.com</p>
+        <p id="phone">📞 123-456-7890</p>
+        <p id="github">🐙 github.com/yourname</p>
+        <p id="linkedin">🔗 linkedin.com/in/yourname</p>
+      </header>
+
+      <section>
+        <h2>Education</h2>
+        <ul id="educationList"></ul>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <ul id="skillsList"></ul>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <ul id="experienceList"></ul>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <ul id="projectsList"></ul>
+      </section>
+    </div>
+
+    <script>
+      const data = JSON.parse(localStorage.getItem("resumeData"));
+
+      if (data) {
+        document.getElementById("name").textContent = data.name || "";
+        document.getElementById("email").textContent =
+          "📧 " + (data.email || "");
+        document.getElementById("phone").textContent =
+          "📞 " + (data.phone || "");
+        document.getElementById("github").textContent =
+          "🐙 " + (data.github || "");
+        document.getElementById("linkedin").textContent =
+          "🔗 " + (data.linkedin || "");
+
+        const fillList = (id, items) => {
+          const el = document.getElementById(id);
+          if (Array.isArray(items)) {
+            items.forEach((item) => {
+              const li = document.createElement("li");
+              li.textContent = item;
+              el.appendChild(li);
+            });
+          }
+        };
+
+        fillList("educationList", data.education);
+        fillList("skillsList", data.skills);
+        fillList("experienceList", data.experience);
+        fillList("projectsList", data.projects);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - Resume Builder</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body.dark-theme {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #1f1f1f;
+            padding: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        .navbar-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .site-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Nav Button */
+        .nav-button {
+            color: #fff;
+            padding: 6px 12px;
+            text-decoration: none;
+            border: 1px solid #ffffffcc;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-button:hover {
+            background-color: #ffffff22;
+        }
+
+        /* About Content */
+        .about-content {
+            width: 90%;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .about-content h1 {
+            margin-bottom: 1rem;
+        }
+
+        .about-content .lead {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1f1f1f;
+            color: #ddd;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            margin: 0 8px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-content {
+                margin: 2rem auto;
+            }
+        }
+    </style>
+    <script src="libs/html2pdf.bundle.min.js"></script>
+</head>
+
+<body class="dark-theme">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <img src="assets/logo.png" alt="Logo" class="logo-img" />
+                <span class="site-title">Resume Builder</span>
+            </div>
+            <a href="index.html" class="nav-button">Home</a>
+        </div>
+    </nav>
+
+    <!-- About Content -->
+    <main class="about-content">
+        <h1>About Resume Builder</h1>
+        <p class="lead">
+            Resume Builder is a simple and powerful web application that allows users to create professional resumes
+            with ease. Whether you're a student or an experienced professional, our platform helps you craft resumes
+            that stand out.
+        </p>
+        <p>Features include:</p>
+        <ul>
+            <li>Multiple modern templates</li>
+            <li>Live resume preview</li>
+            <li>Dynamic form inputs</li>
+            <li>Download as PDF</li>
+            <li>User login and data persistence</li>
+        </ul>
+        <p>
+            Built using HTML, CSS, JavaScript. This project aims to provide a user-friendly experience for building
+            resumes efficiently.
+        </p>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Resume Builder. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="about.html">About</a> |
+            <a href="contact.html">Contact</a> |
+            <a href="login.html">Login</a>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

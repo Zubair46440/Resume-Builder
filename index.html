@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Builder</title>
+    <style>
+        /* General Layout */
+        body.dark-theme {
+            background-color: #121212;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #1f1f1f;
+            padding: 1rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .site-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .nav-auth-buttons a {
+            margin-left: 12px;
+        }
+
+        .nav-button {
+            padding: 6px 14px;
+            text-decoration: none;
+            color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-button:hover {
+            background-color: #333;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            padding: 4rem 2rem;
+            background-color: #181818;
+            color: #fff;
+            max-width: 100%;
+            margin: auto;
+            flex-wrap: wrap;
+        }
+
+        .hero-dtl {
+            flex: 1 1 50%;
+            text-align: left;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .hero-subtext {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #ccc;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            padding: 0.8rem 1.6rem;
+            background-color: #0dcaf0;
+            color: #000;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .primary-btn:hover {
+            background-color: #31d2f2;
+        }
+
+        .hero-img {
+            flex: 1 1 45%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-img img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        /* ✅ Responsive Media Queries */
+
+        /* Tablet and below */
+        @media (max-width: 992px) {
+            .hero-section {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 3rem 1.5rem;
+            }
+
+            .hero-dtl {
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtext {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-subtext {
+                font-size: 1rem;
+            }
+
+            .primary-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.95rem;
+            }
+        }
+
+
+
+        /* Features Section */
+        .features-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            padding: 4rem 2rem;
+            background-color: #1e1e1e;
+        }
+
+        .feature {
+            background-color: #2a2a2a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            width: 300px;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature h5 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+            color: #0dcaf0;
+        }
+
+        .feature p {
+            font-size: 1rem;
+            color: #ccc;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .cta-btn {
+            margin-top: 1rem;
+        }
+
+        /* Buttons */
+        .primary-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .primary-btn:hover {
+            background-color: #218838;
+        }
+
+        .outline-btn {
+            background-color: transparent;
+            border: 1px solid #fff;
+            color: #fff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .outline-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1f1f1f;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 4rem;
+            color: #ddd;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            margin: 0 8px;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .feature {
+                width: 45%;
+            }
+        }
+
+        /* Tablets and smaller (portrait) */
+        @media (max-width: 768px) {
+            .feature {
+                width: 100%;
+                max-width: 500px;
+            }
+        }
+
+        /* Small mobile phones */
+        @media (max-width: 480px) {
+            .features-section {
+                padding: 2rem 1rem;
+                gap: 1rem;
+            }
+
+            .feature {
+                padding: 1.2rem;
+                font-size: 0.95rem;
+            }
+
+            .feature h5 {
+                font-size: 1rem;
+            }
+
+            .feature p {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Hamburger Icon */
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-auth-buttons {
+                position: absolute;
+                top: 70px;
+                right: 20px;
+                background-color: #1f1f1f;
+                border: 1px solid #444;
+                border-radius: 6px;
+                display: none;
+                flex-direction: column;
+                padding: 1rem;
+                z-index: 999;
+            }
+
+            .nav-auth-buttons.show {
+                display: flex;
+            }
+
+            .nav-auth-buttons a {
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+    <script src="libs/html2pdf.bundle.min.js"></script>
+</head>
+
+<body class="dark-theme">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <img src="assets/logo.png" alt="Logo" class="logo-img" />
+                <span class="site-title">Resume Builder</span>
+            </div>
+
+            <!-- Hamburger Icon -->
+            <div class="hamburger" id="hamburger">&#9776;</div>
+
+            <!-- Navigation Buttons -->
+            <div class="nav-auth-buttons" id="navMenu">
+                <a href="login.html" class="nav-button">Login</a>
+                <a href="signup.html" class="nav-button">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-dtl">
+            <h1 class="hero-title">Create Stunning Resumes Instantly</h1>
+            <p class="hero-subtext">Build your professional resume in minutes using customizable templates.</p>
+            <a href="builder.html" class="primary-btn hero-btn">Start Building</a>
+        </div>
+        <div class="hero-img">
+            <img src="assets/image.png" alt="hero-img">
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="feature">
+            <h5>Multiple Templates</h5>
+            <p>Choose from clean, modern, and professional resume templates.</p>
+        </div>
+        <div class="feature">
+            <h5>Live Preview</h5>
+            <p>See your resume take shape in real-time as you fill the form.</p>
+        </div>
+        <div class="feature">
+            <h5>Export as PDF</h5>
+            <p>Easily download your resume as a professional-grade PDF.</p>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <h2>Ready to land your dream job?</h2>
+        <a href="signup.html" class="outline-btn cta-btn">Get Started Now</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Resume Builder. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="about.html">About</a> |
+            <a href="contact.html">Contact</a> |
+            <a href="login.html">Login</a>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        const hamburger = document.getElementById("hamburger");
+        const navMenu = document.getElementById("navMenu");
+
+        hamburger.addEventListener("click", () => {
+            navMenu.classList.toggle("show");
+        });
+    </script>
+
+</body>
+
+</html>
